@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أثر | Ather - شورتات صيفية هبال!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="logo-text">أثر <span>| Ather</span></div>
+        <div class="cart-icon" onclick="openOrderModal()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount" class="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>ستايل صيفي <span class="highlight">هبال!</span></h1>
+                <p>الشورت اللي راهو داير حالة.</p>
+                <div class="description">
+                    جودة ممتازة • مناسب للجميع<br>
+                    تصميم عصري • مريح الاستخدام
+                </div>
+                <p style="font-size: 1.2rem; color: var(--accent-red); font-weight: 700; margin-top: 20px;">
+                    ابروفيتي الكمية محدودة
+                </p>
+            </div>
+            <div class="hero-image">
+                <img src="bf276c04-b52e-448e-9086-1185ddae5128.webp" alt="شورت أثر">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">اختر منتجك المفضل</h2>
+        <div class="products-grid">
+            <!-- White Shorts -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="0c4681f17d6d9d3d2d7b866e3e279cd8.jpg" alt="أبيض">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">أبيض</div>
+                    <div class="product-price">3200 دج</div>
+                    <div class="sizes" data-product="أبيض">
+                        <button class="size-btn" onclick="selectSize(this)">S</button>
+                        <button class="size-btn" onclick="selectSize(this)">M</button>
+                        <button class="size-btn" onclick="selectSize(this)">L</button>
+                        <button class="size-btn" onclick="selectSize(this)">XL</button>
+                        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        <button class="size-btn" onclick="selectSize(this)">XXXL</button>
+                    </div>
+                    <button class="add-btn" onclick="addToCart(this)">
+                        <i class="fas fa-plus"></i> إضافة للسلة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Black Shorts -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="0c4681f17d6d9d3d2d7b866e3e279cd8.jpg" alt="أسود">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">أسود</div>
+                    <div class="product-price">3200 دج</div>
+                    <div class="sizes" data-product="أسود">
+                        <button class="size-btn" onclick="selectSize(this)">S</button>
+                        <button class="size-btn" onclick="selectSize(this)">M</button>
+                        <button class="size-btn" onclick="selectSize(this)">L</button>
+                        <button class="size-btn" onclick="selectSize(this)">XL</button>
+                        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        <button class="size-btn" onclick="selectSize(this)">XXXL</button>
+                    </div>
+                    <button class="add-btn" onclick="addToCart(this)">
+                        <i class="fas fa-plus"></i> إضافة للسلة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Green Shorts -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="0c4681f17d6d9d3d2d7b866e3e279cd8.jpg" alt="أخضر">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">أخضر</div>
+                    <div class="product-price">3200 دج</div>
+                    <div class="sizes" data-product="أخضر">
+                        <button class="size-btn" onclick="selectSize(this)">S</button>
+                        <button class="size-btn" onclick="selectSize(this)">M</button>
+                        <button class="size-btn" onclick="selectSize(this)">L</button>
+                        <button class="size-btn" onclick="selectSize(this)">XL</button>
+                        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        <button class="size-btn" onclick="selectSize(this)">XXXL</button>
+                    </div>
+                    <button class="add-btn" onclick="addToCart(this)">
+                        <i class="fas fa-plus"></i> إضافة للسلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>🚚 بروفيتي في العرض!</h2>
+            <p>الكمية محدودة جداً - لا تفوت الفرصة</p>
+            <div class="cta-price">3200 دج برك</div>
+            <button class="cta-btn" onclick="openOrderModal()">اطلب الآن</button>
+            <div class="offer-text">
+                عرض خاص:<br>
+                2 قطع = 6000 دج | 3 قطع = 8400 دج
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Cart Button -->
+    <button id="floatingCartBtn" class="floating-cart-btn" onclick="openOrderModal()" style="display: none;">
+        <i class="fas fa-shopping-basket"></i>
+        سلة المشتريات (<span id="floatingCartCount">0</span>)
+    </button>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/213666666666" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp" style="font-size: 35px; margin-bottom: 5px;"></i>
+        <span>تواصل معنا</span>
+    </a>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h2 style="text-align: center; margin-bottom: 25px; color: var(--primary-green);">إتمام الطلب</h2>
+            
+            <div id="cartItemsList" style="margin-bottom: 25px;">
+                <!-- Cart items will be injected here -->
+            </div>
+
+            <div style="background: var(--light-beige); padding: 20px; border-radius: 15px; margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>مجموع المنتجات:</span>
+                    <span id="productTotalDisplay" style="font-weight: 700;">0 دج</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>تكلفة التوصيل:</span>
+                    <span id="deliveryCostDisplay" style="font-weight: 700;">0 دج</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-top: 2px solid #ddd; padding-top: 10px; margin-top: 10px;">
+                    <span style="font-size: 1.2rem; font-weight: 900;">الإجمالي:</span>
+                    <span id="totalPriceDisplay" style="font-size: 1.2rem; font-weight: 900; color: var(--accent-red);">0 دج</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleOrderSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل *</label>
+                    <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف *</label>
+                    <input type="tel" id="phone" required placeholder="05 / 06 / 07XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="wilaya">الولاية *</label>
+                    <select id="wilaya" required onchange="updateBaladiyas()">
+                        <option value="">اختر الولاية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="baladiya">البلدية *</label>
+                    <select id="baladiya" required>
+                        <option value="">اختر البلدية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="address">العنوان الكامل *</label>
+                    <textarea id="address" rows="2" required placeholder="أدخل عنوانك بالتفصيل"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="delivery">نوع التوصيل *</label>
+                    <select id="delivery" required onchange="updateDeliveryCost()">
+                        <option value="">اختر نوع التوصيل</option>
+                        <option value="500">توصيل للمكتب (500 دج)</option>
+                        <option value="800">توصيل للمنزل (800 دج)</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> تأكيد الطلب
+                </button>
+            </form>
+            
+            <button onclick="closeModal()" style="width: 100%; background: none; border: none; color: #777; margin-top: 15px; cursor: pointer; font-family: 'Cairo';">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
